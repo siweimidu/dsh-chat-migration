@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dsh-chat-migration — JavaScript plugins for DeepSeek conversation migration</title>
+<meta name="description" content="Official documentation for dsh-chat-migration: npm packages @siweimidu/conversation-import and @siweimidu/chat-preset for DeepSeek Harness.">
+<style>
+:root { --bg:#0f172a; --panel:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+header { padding:56px 24px 40px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#0b1220 0%,#0f172a 100%); }
+main { max-width:960px; margin:0 auto; padding:0 24px 80px; }
+header .wrap { max-width:960px; margin:0 auto; }
+h1 { margin:0 0 8px; font-size:2.4rem; letter-spacing:-0.02em; }
+.tagline { color:var(--muted); font-size:1.1rem; max-width:720px; }
+.badges { margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; }
+.badge { border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:999px; padding:4px 12px; font-size:.85rem; text-decoration:none; }
+.badge:hover { border-color:var(--accent); color:var(--accent); }
+h2 { margin:48px 0 16px; font-size:1.55rem; border-bottom:1px solid var(--line); padding-bottom:8px; }
+h3 { margin:28px 0 10px; font-size:1.15rem; }
+p { margin:10px 0; }
+a { color:var(--accent); }
+code { background:#111c33; border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; font-size:.9em; }
+pre { background:#0b1220; border:1px solid var(--line); border-radius:10px; padding:16px 18px; overflow-x:auto; }
+pre code { background:none; border:0; padding:0; font-size:.9rem; }
+table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:var(--panel); }
+.note { border-left:3px solid var(--accent); background:var(--panel); padding:12px 16px; border-radius:0 8px 8px 0; margin:16px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin:18px 0; }
+.card { border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:18px; }
+.card h3 { margin:0 0 6px; }
+footer { border-top:1px solid var(--line); color:var(--muted); padding:24px; text-align:center; font-size:.9rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>dsh-chat-migration</h1>
+    <p class="tagline">DeepSeek conversation-history import and DSH session export, packaged as standard DeepSeek Harness plugins — install with one <code>dsh plugin add</code>, no host patches, no fork required.</p>
+    <div class="badges">
+      <a class="badge" href="https://github.com/siweimidu/dsh-chat-migration">GitHub repository</a>
+      <a class="badge" href="https://www.npmjs.com/package/@siweimidu/conversation-import">npm: @siweimidu/conversation-import</a>
+      <a class="badge" href="https://www.npmjs.com/package/@siweimidu/chat-preset">npm: @siweimidu/chat-preset</a>
+      <a class="badge" href="https://github.com/siweimidu/dsh-chat-migration/blob/master/README.en.md">README (English)</a>
+      <a class="badge" href="https://github.com/siweimidu/dsh-chat-migration/blob/master/README.md">README (中文)</a>
+    </div>
+  </div>
+</header>
+<main>
+
+<h2>What you get</h2>
+<table>
+  <thead><tr><th>Package</th><th>Status</th><th>Capability</th></tr></thead>
+  <tbody>
+    <tr><td><code>@siweimidu/conversation-import</code></td><td>Installable (npm 0.3.1)</td><td>Import DeepSeek conversation history (preview → select → import as local sessions), export DSH sessions as a downloadable archive, "Import conversations" settings section</td></tr>
+    <tr><td><code>@siweimidu/chat-preset</code></td><td>Installable (npm 0.3.1)</td><td>Registers the removable <code>chat</code> plain-chat agent preset</td></tr>
+    <tr><td><code>@xiaozhuang-dsh/composer-add-menu</code></td><td>Not ported</td><td>Composer "+" menu (commands / plugins / skills / attachments)</td></tr>
+    <tr><td><code>@xiaozhuang-dsh/ui-plain-chat</code></td><td>Not ported</td><td>Sidebar chat entry + plain-chat presentation layer</td></tr>
+  </tbody>
+</table>
+
+<h2>Install</h2>
+<h3>From npm</h3>
+<pre><code>dsh plugin --profile desktop add @siweimidu/conversation-import
+dsh plugin --profile desktop add @siweimidu/chat-preset</code></pre>
+<p><code>dsh plugin add</code> registers the package in that profile's <code>dsh.profile.bundles</code> automatically; restart DSH to load it.</p>
+<h3>From a release tarball</h3>
+<pre><code>dsh plugin --profile desktop add https://github.com/siweimidu/dsh-chat-migration/releases/download/v0.3.1/siweimidu-conversation-import-0.3.1.tgz</code></pre>
+<h3>One-line installer (auto-detects the profile)</h3>
+<pre><code># Windows (PowerShell)
+irm https://cdn.jsdelivr.net/gh/siweimidu/dsh-chat-migration@master/install-oneline.ps1 | iex
+
+# macOS / Linux
+curl -fsSL https://cdn.jsdelivr.net/gh/siweimidu/dsh-chat-migration@master/install-oneline.sh | sh</code></pre>
+<h3>From a local checkout</h3>
+<pre><code>dsh plugin --profile desktop add link:/absolute/path/to/dsh-chat-migration/packages/conversation-import</code></pre>
+<h3>Remove</h3>
+<pre><code>dsh plugin --profile desktop remove @siweimidu/conversation-import</code></pre>
+
+<h2>Compatibility</h2>
+<p><code>engines.dsh &gt;= 0.1.7</code>. The compatibility matrix is generated by <code>pnpm compat:matrix</code> from the published npm packages by reading the shipped <code>lib/client.js</code> bundles and the registry metadata — measured, not assumed.</p>
+<table>
+  <thead><tr><th>Host version</th><th><code>settings.section</code></th><th><code>conversation.session.header.utilities</code></th></tr></thead>
+  <tbody>
+    <tr><td>0.1.7-rc.2</td><td>yes</td><td>yes</td></tr>
+    <tr><td>0.2.0-rc.2</td><td>yes</td><td>yes</td></tr>
+    <tr><td>0.2.1-rc.2</td><td>yes</td><td>yes</td></tr>
+    <tr><td>0.2.2-rc.3</td><td>yes</td><td>yes</td></tr>
+  </tbody>
+</table>
+<p>Both slots these plugins register into exist in all four host versions, and all eight runtime host packages are available in all four. Regenerate with <code>pnpm compat:matrix</code>.</p>
+<p>Real command output is recorded in <a href="https://github.com/siweimidu/dsh-chat-migration/blob/master/docs/VERIFICATION.md">docs/VERIFICATION.md</a>; the detailed matrix lives in <a href="https://github.com/siweimidu/dsh-chat-migration/blob/master/docs/COMPATIBILITY.md">docs/COMPATIBILITY.md</a>.</p>
+
+<h2>Why two packages are not ported</h2>
+<p><code>composer-add-menu</code> and <code>ui-plain-chat</code> depend on private contracts of the upstream fork that stock DSH does not expose:</p>
+<ul>
+  <li><code>composer-add-menu</code> needs the <code>conversation.input.add</code> slot, whose owner supplies ~18 composer props (command/skill/plugin catalogs, attachment callbacks, <code>focusInput</code>, <code>onInsertSlashItem</code>). Stock renders <code>conversation.input.left</code> with <code>{}</code>. Porting means rewiring to the public <code>commandUi</code> / <code>inputTriggers</code> / <code>fileUpload</code> client services and rebuilding <code>lib/client.js</code> with a CSS-Modules-capable pipeline.</li>
+  <li><code>ui-plain-chat</code> needs <code>sidebar.primary.action</code>, the <code>conversationPresentation</code> service and <code>uiWorkspace.registerSessionGroup</code>. None exist on stock (<code>uiWorkspace.openSession/startSession/newSession</code> do). Its closest surface today is <code>sidebar.footer.action</code>, which only passes <code>{ wide }</code>.</li>
+</ul>
+<p>Both stay <code>private: true</code>, and a test enforces that so they cannot be installed into a host where they would render nothing.</p>
+<div class="note"><strong>Known build gap:</strong> <code>lib/client.js</code> files are upstream toolchain artifacts. The tsdown config in this repo rebuilds the host half; the client half still needs CSS Modules support (rolldown currently compiles the class map to an empty object). Until that is fixed, client-side changes are "edit source + sync the artifact + lock it with tests".</div>
+
+<h2>Layout</h2>
+<pre><code>packages/&lt;id&gt;/          four self-contained, installable packages
+scripts/check-manifests.mjs   install-contract checker
+scripts/compat-matrix.mjs     measured host slot/package availability
+legacy/                 upstream fork export (old payload/, core patches) — reference only
+docs/                   design, compatibility matrix, verification log</code></pre>
+<p><code>legacy/payload/shared/*.patch</code> patched the DSH core itself. This repo no longer needs or supports that: a standard plugin must not modify the host.</p>
+
+<h2>Development</h2>
+<pre><code>pnpm install
+pnpm check:manifests
+pnpm test
+pnpm typecheck
+pnpm compat:matrix</code></pre>
+
+<h2>License</h2>
+<p>MIT — see <a href="https://github.com/siweimidu/dsh-chat-migration/blob/master/LICENSE">LICENSE</a>. Sources derive from a one-way export of Xiaozhuang DSH (kept in <code>legacy/</code>).</p>
+
+</main>
+<footer>Documentation site for the open-source npm packages <code>@siweimidu/conversation-import</code> and <code>@siweimidu/chat-preset</code>.</footer>
+</body>
+</html>
